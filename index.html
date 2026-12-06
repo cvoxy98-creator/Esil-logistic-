@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Esil Logistic — доставка по Есильскому району</title>
+<style>
+:root{--bg:#f6f1e9;--card:#fffdf9;--ink:#1d2b27;--mut:#6b7772;--line:#e6ddd0;--acc:#0f6b57;--acc2:#16876d;--acct:#fff;--gold:#f2a31b;--soft:#e4f2ee;--warn:#c2571a;--sh:0 6px 20px rgba(30,50,40,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101615;--card:#18201e;--ink:#eaf1ee;--mut:#98a7a0;--line:#2a3633;--acc:#3fbf9f;--acc2:#2aa386;--acct:#07130f;--gold:#f5b93d;--soft:#1c2c28;--warn:#e08a52;--sh:0 6px 20px rgba(0,0,0,.35)}}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:560px;margin-inline:auto;padding:0 12px 96px}
+h1{font-size:22px;margin:0}h2{font-size:17px;margin:14px 2px 8px}p{margin:6px 0}
+.hero{position:relative;margin:12px 0;border-radius:22px;overflow:hidden;box-shadow:var(--sh);color:#fff}
+.hero svg{display:block;width:100%;height:auto}
+.ht{position:absolute;left:16px;top:14px;right:16px;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.ht p{margin:4px 0 0;font-size:13px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0}
+.who{display:flex;align-items:center;gap:10px;min-width:0}
+.av{flex:none;width:40px;height:40px;border-radius:50%;background:var(--acc);color:var(--acct);display:grid;place-items:center;font-weight:700}
+.tabs{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:14px;margin-bottom:6px}
+.tabs button{flex:1;padding:10px 6px;border:0;background:transparent;color:var(--ink);border-radius:11px;font:inherit;font-weight:600}
+.tabs button.on{background:var(--card);box-shadow:var(--sh);color:var(--acc)}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:2px;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:6}
+.nav button{flex:1;max-width:100px;border:0;background:none;color:var(--mut);font:inherit;font-size:11px;font-weight:600;padding:4px 2px;border-radius:12px}
+.nav button span{display:block;font-size:20px;filter:grayscale(1);opacity:.7}
+.nav button.on{color:var(--acc);background:var(--soft)}.nav button.on span{filter:none;opacity:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:var(--sh);animation:up .35s ease both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+input,select{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus,select:focus{outline:0;border-color:var(--acc)}
+.btn{width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--acct);font:inherit;font-weight:700;margin-top:10px;box-shadow:0 4px 12px rgba(15,107,87,.25)}
+.btn:active{transform:scale(.98)}
+.btn.sm{width:auto;padding:9px 14px;margin:0;border-radius:12px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.chip{display:inline-block;background:var(--soft);color:var(--acc);padding:4px 10px;border-radius:99px;font-size:13px;font-weight:700}
+.mut{color:var(--mut);font-size:14px}.sum{font-size:20px;font-weight:700;margin-top:10px}
+.vh{display:flex;justify-content:space-between;margin:18px 2px 8px;font-weight:700}
+.ord{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.ord a{color:var(--acc)}.chev{font-size:24px;color:var(--mut)}
+img{width:100%;max-height:260px;object-fit:cover;border-radius:14px;margin-bottom:8px}
+.empty{padding:26px 8px;text-align:center;color:var(--mut)}
+.big{font-size:30px;font-weight:800}.warn{color:var(--warn)}
+.stars{letter-spacing:2px;font-size:18px;white-space:nowrap}
+.star{background:none;border:0;font-size:36px;color:var(--gold);padding:2px 5px}
+.rate{margin-top:10px;padding:12px;border-radius:14px;background:var(--soft);border:1.5px dashed var(--gold);text-align:center}
+.code{margin-top:10px;padding:12px;border-radius:14px;background:var(--soft);text-align:center;font-size:17px}
+.code b{display:block;font-size:30px;letter-spacing:6px;color:var(--acc)}
+.stp{display:flex;margin:12px 0 2px}
+.stp div{flex:1;text-align:center;font-size:11px;color:var(--mut);position:relative}
+.stp i{display:block;width:14px;height:14px;border-radius:50%;background:var(--line);margin:0 auto 4px;position:relative;z-index:1}
+.stp div::before{content:"";position:absolute;top:6px;left:-50%;width:100%;height:2px;background:var(--line)}
+.stp div:first-child::before{display:none}
+.stp .on i,.stp .on::before{background:var(--acc)}.stp .on{color:var(--ink);font-weight:600}
+.sumr{display:flex;gap:16px;align-items:center}.rev p{margin:10px 0 0}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;display:none;z-index:9;max-width:90%}
+</style>
+</head>
+<body>
+<div id="app">Загрузка…</div>
+<div class="toast" id="toast"></div>
+<script>setTimeout(function(){var a=document.getElementById("app");if(a&&a.textContent=="Загрузка…")a.innerHTML="Сайт не запустился. Обновите страницу или откройте в режиме инкогнито."},8000)</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
+<script>
+// ВСТАВЬТЕ СВОИ ДАННЫЕ ИЗ SUPABASE (Project Settings → API)
+var SB_URL="https://lldvkzjkddvuksyhwqgf.supabase.co",SB_KEY="sb_publishable_mg8sLOGFp9oZTeoX-N1cuQ_1rFvr5A1";
+window.onerror=function(m){var a=document.getElementById("app");if(a&&a.textContent=="Загрузка…")a.textContent="Ошибка: "+m};
+var sb=supabase.createClient(SB_URL,SB_KEY,{auth:{lock:function(n,t,f){return f()}}});
+var V=["Явленка","Покровка","Двинск","Тарангул","Советское","Корнеевка","Стрельниковка","Ясновка"];
+var ROLE={client:"клиент",driver:"водитель",admin:"администратор",owner:"главный администратор (руководитель)"},CS="",CAB="",RL={};
+var ST={new:"Ждёт подтверждения",accepted:"Принята, ждём посылку",arrived:"Посылка на складе",onway:"В пути",delivered:"Вручено",rejected:"Отклонена"},DAYS={"Покровка":[2,5]};
+function nd(v){var d=new Date(),k=DAYS[v]||[6];for(var i=1;i<=8;i++){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(k.indexOf(x.getDay())>=0)return x}}
+function ds(x){return x.toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"})}
+function iso(x){return x.getFullYear()+"-"+("0"+(x.getMonth()+1)).slice(-2)+"-"+("0"+x.getDate()).slice(-2)}
+function isAdm(){return me.role=="admin"||me.role=="owner"}
+var HERO='<div class="hero"><svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f6b57"/><stop offset="1" stop-color="#3bb89a"/></linearGradient></defs><rect width="360" height="150" fill="url(#hg)"/><circle cx="305" cy="40" r="20" fill="#f9c74f"/><path d="M0 108 Q60 72 130 102 T260 96 T360 92 V150 H0Z" fill="#0b4d3e" opacity=".55"/><rect x="22" y="90" width="22" height="18" fill="#fff3dc"/><path d="M19 90 L33 77 L47 90Z" fill="#c2571a"/><rect x="62" y="94" width="18" height="14" fill="#fff3dc"/><path d="M59 94 L71 84 L83 94Z" fill="#c2571a"/><rect y="118" width="360" height="32" fill="#25343a"/><path d="M0 134 H360" stroke="#f9c74f" stroke-width="2" stroke-dasharray="14 12"/><rect x="130" y="80" width="20" height="14" fill="#d9a066"/><rect x="154" y="84" width="16" height="10" fill="#e8b97f"/><rect x="120" y="94" width="86" height="32" rx="4" fill="#fffdf9"/><rect x="132" y="102" width="16" height="14" rx="2" fill="#0f6b57"/><path d="M206 100 h22 l14 14 v12 h-36Z" fill="#f2a31b"/><path d="M212 104 h12 l8 9 h-20Z" fill="#bfe9dd"/><circle cx="148" cy="128" r="9" fill="#1d2b27"/><circle cx="224" cy="128" r="9" fill="#1d2b27"/><circle cx="148" cy="128" r="3" fill="#ccc"/><circle cx="224" cy="128" r="3" fill="#ccc"/></svg><div class="ht"><h1>Esil Logistic</h1><p>Доставка посылок по Есильскому району</p></div></div>',BOX='<svg viewBox="0 0 120 90" width="110" aria-hidden="true"><path d="M60 8 L104 28 V66 L60 86 L16 66 V28Z" fill="#e8b97f"/><path d="M60 8 L104 28 L60 48 L16 28Z" fill="#f3d3a4"/><path d="M60 48 V86" stroke="#c9904f" stroke-width="3"/><path d="M38 18 L82 38" stroke="#f2a31b" stroke-width="6"/></svg>';
+function stars(n){var h="";for(var i=1;i<=5;i++)h+='<span style="color:'+(i<=n?"var(--gold)":"var(--line)")+'">★</span>';return '<span class="stars">'+h+'</span>'}
+function stp(st){var L=["Принята","На складе","В пути","Вручено"],i={accepted:0,arrived:1,onway:2,delivered:3}[st];return '<div class="stp">'+L.map(function(l,k){return '<div class="'+(k<=i?"on":"")+'"><i></i><span>'+l+'</span></div>'}).join("")+'</div>'}
+function col(t){var h=0;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))%360;return "hsl("+h+",45%,38%)"}
+var me=null,tab="",PR={},C=document.getElementById("app");
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(n){return Math.round(n).toLocaleString("ru-RU")+" ₸"}
+function fee(q){return q>0?1000+(q-1)*500:0}
+function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},2600)}
+function ph(s){var d=String(s).replace(/\D/g,"");if(d.length==11&&d[0]=="8")d="7"+d.slice(1);return d.length==11&&d[0]=="7"?d:""}
+
+function authView(m){
+  C.innerHTML=HERO+'<div class="card"><div class="tabs"><button class="'+(m=="in"?"on":"")+'" onclick="authView(\'in\')">Вход</button><button class="'+(m=="up"?"on":"")+'" onclick="authView(\'up\')">Регистрация</button></div>'+
+  (m=="up"?'<label>Имя</label><input id="an" autocomplete="name">':'')+
+  '<label>Номер телефона</label><input id="ap" type="tel" inputmode="tel" placeholder="8 7XX XXX XX XX"><label>Пароль</label><input id="aw" type="password" placeholder="не меньше 6 символов">'+
+  (m=="up"?'<label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="ac" style="width:auto;margin-top:3px">Согласен на обработку моих данных (имя, телефон, адрес) для доставки</label>':'')+'<button class="btn" onclick="auth(\''+m+'\')">'+(m=="in"?"Войти":"Зарегистрироваться")+'</button></div>';
+}
+async function auth(m){
+  var p=ph($("ap").value),w=$("aw").value;
+  if(!p)return toast("Введите номер: 11 цифр");
+  if(w.length<6)return toast("Пароль — минимум 6 символов");
+  var e=p+"@yavlenka-dostavka.com",r;
+  if(m=="up"){var n=$("an").value.trim();if(!n)return toast("Укажите имя");if(!$("ac").checked)return toast("Нужно согласие на обработку данных");
+    r=await sb.auth.signUp({email:e,password:w,options:{data:{name:n,phone:p}}})}
+  else r=await sb.auth.signInWithPassword({email:e,password:w});
+  if(r.error){var t=r.error.message;return toast(t.indexOf("Invalid login")>=0?"Неверный номер или пароль":t.indexOf("registered")>=0?"Этот номер уже зарегистрирован":"Ошибка: "+t)}
+  if(!r.data.session)return toast("Отключите подтверждение почты в Supabase (см. инструкцию)");
+  start();
+}
+async function start(){
+  var s=(await Promise.race([sb.auth.getSession(),new Promise(function(r){setTimeout(function(){r({data:{session:null}})},4000)})])).data.session;
+  if(!s)return authView("in");
+  var r=await sb.from("profiles").select("*").eq("id",s.user.id).single();
+  if(r.error)return toast("Не удалось загрузить профиль");
+  me=r.data;me.ms=((await sb.from("store_managers").select("store_id").eq("user_id",me.id)).data||[]).map(function(x){return x.store_id});tab=me.role=="client"?"shop":me.role=="driver"?"route":"req";shell();
+}
+async function logout(){await sb.auth.signOut();me=null;authView("in")}
+function setTab(t){tab=t;shell()}
+function shell(){
+  var T=me.role=="client"?[["shop","Магазины"],["my","Мои заказы"]]:me.role=="driver"?[["route","Развоз"]]:[["req","Заявки"],["route","Развоз"],["cab","Магазины"],["ppl","Люди"],["fin","Итоги"]];
+  if(!isAdm()&&me.ms.length)T.push(["cab","Мой магазин"]);
+  T.push(["rev","Отзывы"]);
+  var IC={shop:"🏪",my:"📦",route:"🚚",req:"📋",cab:"🛍️",ppl:"👥",fin:"📊",rev:"⭐"};
+  C.innerHTML='<div class="top"><div class="who"><div class="av">'+esc((me.name||"?").charAt(0).toUpperCase())+'</div><div><b>'+esc(me.name)+'</b><div class="mut">'+ROLE[me.role]+'</div></div></div><div style="display:flex;gap:6px"><button class="btn sm ghost" onclick="chPw()">Пароль</button><button class="btn sm ghost" onclick="logout()">Выйти</button></div></div><div id="body"></div><nav class="nav">'+T.map(function(t){return '<button class="'+(tab==t[0]?"on":"")+'" onclick="setTab(\''+t[0]+'\')"><span>'+IC[t[0]]+'</span>'+t[1]+'</button>'}).join("")+'</nav>';
+  show();
+}
+async function show(){
+  $("body").innerHTML='<div class="empty">Загрузка…</div>';
+  var f={shop:vShop,my:vMy,route:vRoute,req:vReq,cab:vCab,ppl:vPpl,fin:vFin,rev:vRev}[tab];
+  try{$("body").innerHTML=await f()}catch(e){$("body").innerHTML='<div class="empty">Ошибка загрузки. Проверьте интернет.</div>'}
+}
+
+// Клиент
+async function vShop(){
+  var h="";
+  if(CS){
+    var s=(await sb.from("stores").select("*").eq("id",CS).single()).data;
+    if(!s){CS="";return vShop()}
+    var d=(await sb.from("products").select("*").eq("store_id",CS).order("created_at",{ascending:false})).data||[];
+    h='<button class="btn ghost" onclick="CS=\'\';show()">← Все магазины</button><div class="card" style="margin-top:10px"><h2>'+esc(s.name)+'</h2><div class="mut">'+esc(s.about||"")+'</div></div>';
+    d.forEach(function(p){p.sname=s.name;PR[p.id]=p;
+      h+='<div class="card">'+(p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="">':'')+'<b>'+esc(p.title)+'</b><div><span class="chip">Цена продавца '+money(p.seller_price)+'</span></div><div class="mut" style="margin-top:4px">Мы берём деньги только за доставку</div><button class="btn" onclick="orderForm(\''+p.id+'\')">Заказать</button></div>'});
+    if(!d.length)h+='<div class="empty">В этом магазине пока нет товаров.</div>';
+    return h;
+  }
+  var ss=(await sb.from("stores").select("*").order("name")).data||[];
+  h=HERO+'<button class="btn" onclick="orderForm()">📦 Доставить мою посылку (Каспи, Wildberries, KazPost)</button><h2 style="margin-top:16px">Магазины-партнёры</h2>';
+  ss.forEach(function(x){h+='<div class="card ord" style="cursor:pointer" onclick="CS=\''+x.id+'\';show()"><div class="who"><div class="av" style="background:'+col(x.name)+'">'+esc(x.name.charAt(0).toUpperCase())+'</div><div><b>'+esc(x.name)+'</b><div class="mut">'+esc(x.about||"")+'</div></div></div><span class="chev">›</span></div>'});
+  if(!ss.length)h+='<div class="empty">Магазинов-партнёров пока нет.</div>';
+  return h;
+}
+function orderForm(id){
+  var p=id?PR[id]:null;
+  $("body").innerHTML='<div class="card"><h2>Заявка на доставку</h2>'+(p?'':'<label>Магазин</label><select id="os" onchange="fc()">'+["Каспи","Wildberries","KazPost","Другой"].map(function(m){return '<option>'+m+'</option>'}).join("")+'</select>')+'<label>Что везём</label><input id="ot" value="'+esc(p?p.title:"")+'" placeholder="Название товара или магазин"><label>Село</label><select id="ov" onchange="fc()">'+V.map(function(v){return '<option>'+v+'</option>'}).join("")+'</select><label>Улица и номер дома</label><input id="oa" autocomplete="street-address" placeholder="Например: ул. Мира, 15">'+(p?'':'<label>Откуда забрать посылку</label><select id="pk" onchange="fc()"><option value="w">На склад: Иманова 7, Явленка</option><option value="p">Из постамата</option></select><input id="pa" placeholder="Адрес постамата" style="display:none;margin-top:8px">')+'<label>Трек-номер (если есть)</label><input id="ot2"><label>Количество посылок</label><input id="oq" type="number" inputmode="numeric" min="1" value="1" oninput="fc()"><label>Комментарий (не обязательно)</label><input id="oc" placeholder="Например: позвонить за час"><div class="mut" id="dd"></div><div id="kh"></div><div class="sum" id="of"></div><div class="mut">Первая посылка 1000 ₸, каждая следующая 500 ₸.</div><button class="btn" onclick="sendOrder(\''+(id||"")+'\')">Отправить заявку</button><button class="btn ghost" onclick="show()">Назад</button></div>';
+  fc();
+}
+function fc(){var o=$("os");if($("pk"))$("pa").style.display=$("pk").value=="p"?"block":"none";$("of").textContent="Доставка: "+money(fee(+$("oq").value||0));
+  $("dd").textContent="Ближайшая доставка в вашем селе: "+ds(nd($("ov").value));
+  $("kh").innerHTML=o&&o.value=="Каспи"&&$("pk").value=="w"?'<div class="card" style="margin:10px 0 0"><b>Важно:</b> в Каспи укажите адрес доставки: <b>Иманова 7, Явленка</b></div>':""}
+async function sendOrder(id){
+  var t=$("ot").value.trim(),q=parseInt($("oq").value,10),a=$("oa").value.trim();
+  if(!t)return toast("Укажите, что везём");
+  if(!a)return toast("Укажите улицу и номер дома");
+  if(!(q>0))return toast("Укажите количество посылок");
+  var pk=$("pk")?($("pk").value=="p"?"Постамат: "+$("pa").value.trim():"Склад: Иманова 7, Явленка"):null;
+  if($("pk")&&$("pk").value=="p"&&!$("pa").value.trim())return toast("Укажите адрес постамата");
+  var r=await sb.from("orders").insert({client_name:me.name,phone:me.phone,village:$("ov").value,address:a,product_id:id||null,product_title:t,qty:q,store:id?PR[id].sname:$("os").value,track:$("ot2").value.trim()||null,pickup:pk,comment:$("oc").value.trim()||null,ddate:iso(nd($("ov").value))});
+  if(r.error)return toast("Ошибка: "+r.error.message);
+  toast("Заявка отправлена");tab="my";shell();
+}
+async function vMy(){
+  var d=(await sb.from("orders").select("*").eq("client_id",me.id).order("created_at",{ascending:false})).data||[],cm={};
+  ((await sb.from("order_codes").select("*")).data||[]).forEach(function(c){cm[c.order_id]=c.code});
+  if(!d.length)return '<div class="empty">'+BOX+'<p>Заявок пока нет.<br>Оформите первую во вкладке «Магазины».</p></div>';
+  return d.map(function(o){var act=o.status!="delivered"&&o.status!="rejected";
+    return '<div class="card"><div class="ord"><b>'+esc(o.product_title)+'</b><span class="chip">'+money(o.delivery_fee)+'</span></div><div class="mut">'+esc(o.village)+', '+esc(o.address||"")+' · '+o.qty+' пос.</div>'
+    +(o.status=="rejected"?'<div class="warn" style="margin-top:8px"><b>Отклонена</b></div>':o.status=="new"?'<div style="margin-top:8px"><span class="chip">Ждёт подтверждения</span></div>':stp(o.status))
+    +(act&&o.ddate&&o.status!="new"?'<div class="mut">Доставка: '+ds(new Date(o.ddate+"T12:00:00"))+(o.paid?' · оплачено':'')+'</div>':'')
+    +(o.status=="onway"&&cm[o.id]?'<div class="code">Код вручения<b>'+cm[o.id]+'</b><span class="mut">назовите его водителю</span></div>':'')
+    +(o.status=="delivered"?(o.rating?'<div style="margin-top:8px">Ваша оценка: '+stars(o.rating)+'</div>':'<div class="rate"><b>Как вам доставка?</b><div class="mut">Пожалуйста, оцените качество обслуживания</div><div>'+[1,2,3,4,5].map(function(n){return '<button class="star" onclick="rate(\''+o.id+'\','+n+')" aria-label="'+n+' из 5">★</button>'}).join("")+'</div></div>'):'')
+    +'</div>'}).join("");
+}
+async function vRev(){
+  var r=await sb.rpc("public_reviews"),d=r.data||[];
+  if(r.error)return '<div class="empty">Отзывы пока недоступны.</div>';
+  if(!d.length)return '<div class="empty">'+BOX+'<p>Отзывов пока нет.<br>Первый появится после вручения заказа.</p></div>';
+  var t=0;d.forEach(
